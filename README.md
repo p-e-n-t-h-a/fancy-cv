@@ -172,7 +172,11 @@ spread it, as the template does: `#show: letter.with(..me, subject: [..])`.
 | `website`  | `"example.com"`           | link                         |
 | `github`   | `"alexdoe"`               | `github.com/alexdoe`         |
 | `linkedin` | `"alexdoe"`               | `linkedin.com/in/alexdoe`    |
-| `orcid`    | `"0000-0002-1825-0097"`   | ORCID iD with its logo       |
+| `orcid`    | `"0000-0002-1825-0097"`   | iD with the ORCID iD icon    |
+
+`linkedin` uses the plain `link` icon, because LinkedIn doesn't allow redrawn
+versions of its logo. Want the logo anyway? Download the official one from
+LinkedIn and pass it as a custom entry: `(icon: image("linkedin.png"), body: ..)`.
 
 For anything else, use an array and add entries with your own icon (and,
 optionally, colour; by default the icons cycle through the theme's accents):
@@ -297,8 +301,7 @@ typst eval 'query(<fancy-cv-density>).map(m => m.value)' --in cv.typ  # 0 = norm
 
 ### Icons
 
-Built-in icons: `mail`, `phone`, `pin`, `globe`, `link`, `github`, `linkedin`,
-`user`, `users`, `cake`, `calendar`, `flag`, `briefcase`, `cap`, `cpu`, `code`,
+Built-in icons: `mail`, `phone`, `pin`, `globe`, `link`, `github`, `user`, `users`, `cake`, `calendar`, `flag`, `briefcase`, `cap`, `cpu`, `code`,
 `sparkles`, `star`, `award`, `heart`, `book`, `pen`, `mountain`, `dice`,
 `music`, `camera`, `bike`, `plane`, `coffee`, `utensils` and `orcid`.
 
@@ -316,8 +319,15 @@ The package is licensed under the [MIT License](LICENSE). The files in
 `template/`, which become your own CV, are licensed under
 [MIT-0](LICENSE), so you can use and share your CV without any attribution.
 
-Third-party material:
+Third-party material, with full licence texts in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md):
 
-- Icons from [Lucide](https://lucide.dev), [ISC License](https://lucide.dev/license)
-- Colour palettes from [Catppuccin](https://catppuccin.com), [MIT License](https://github.com/catppuccin/catppuccin/blob/main/LICENSE)
-- The ORCID iD logo follows the [ORCID brand guidelines](https://info.orcid.org/brand-guidelines/)
+- Icons from [Lucide](https://lucide.dev), ISC License (some derived from
+  [Feather](https://feathericons.com), MIT License)
+- Colour palettes from [Catppuccin](https://catppuccin.com), MIT License
+- The official ORCID iD icon, used unchanged according to the
+  [ORCID brand guidelines](https://info.orcid.org/brand-guidelines/).
+  ORCID™, the ORCID logo, and iD logo are trademarks of ORCID, Inc.
+
+GitHub is a trademark of GitHub, Inc. fancy-cv is not affiliated with or
+endorsed by ORCID, GitHub or any other trademark owner.

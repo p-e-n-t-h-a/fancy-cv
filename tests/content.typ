@@ -2,6 +2,9 @@
 // contact field, custom icons, no portrait.
 #import "/lib.typ": *
 
+// No brand logo without permission (see THIRD-PARTY-NOTICES.md)
+#assert("linkedin" not in icon-paths, message: "the LinkedIn logo must not be a built-in icon")
+
 #show: cv.with(
   name: "Test Person",
   monogram: none,

@@ -29,9 +29,11 @@ src/publications.typ  publication list from BibTeX (via citegeist)
 src/fit.typ           fit-to-page
 src/i18n.typ          words and date formats per language
 src/icons.typ         inline SVG icons
+assets/               files used by the package as is, e.g. the official ORCID iD icon
 template/             what `typst init` copies; no personal data, MIT-0
 tests/                test documents, run by scripts/test.sh
 docs/                 README images, rendered by scripts/images.sh
+THIRD-PARTY-NOTICES.md  licences and trademark notes for third-party material
 ```
 
 ## Guidelines
@@ -46,6 +48,13 @@ docs/                 README images, rendered by scripts/images.sh
   features a line in the README and in `CHANGELOG.md` under *Unreleased*.
 - **Add or extend a test** in `tests/` for every change; it should at least
   compile the new feature. Assertions with `assert` are welcome.
+- **Third-party material** (icons, palettes, fonts, …) needs a licence that
+  allows redistribution. Add its source and full licence text to
+  `THIRD-PARTY-NOTICES.md`. New icons should come from Lucide; if a Lucide icon
+  is derived from Feather (see the list in Lucide's licence), it is also
+  covered by Feather's MIT notice, so add its name there.
+- **No brand logos**, except unchanged official files used as their owner's
+  guidelines allow (like the ORCID iD icon).
 - If you change the look, run `scripts/images.sh` and commit the new images.
 - Format Typst code like the existing code (2 spaces, trailing commas).
 

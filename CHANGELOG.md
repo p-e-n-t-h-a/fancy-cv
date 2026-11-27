@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `THIRD-PARTY-NOTICES.md` with the full licence texts of Lucide (ISC), Feather (MIT)
+  and Catppuccin (MIT) plus trademark notes; it ships with the package
+
+### Changed
+
+- **Breaking:** the `linkedin` icon is removed, because LinkedIn doesn't allow redrawn
+  versions of its logo. Replace `icon: "linkedin"` with `icon: "link"`, or pass the official
+  logo as an image: `icon: image("linkedin.png")`. The `linkedin` contact field still
+  works and now shows the `link` icon.
+- The `orcid` contact field shows the official ORCID iD icon instead of a redrawn one,
+  and the bare iD (`0000-0002-1825-0097` instead of `orcid.org/0000-…`), still linked
+  to the ORCID record, as in ORCID's display guidelines
+
 ## [0.1.0] - 2026-11-27
 
 ### Added

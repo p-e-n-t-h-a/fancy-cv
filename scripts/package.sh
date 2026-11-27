@@ -16,7 +16,7 @@ dest="$target/$name/$version"
 
 rm -rf "$dest"
 mkdir -p "$dest"
-cp -r typst.toml lib.typ src template docs README.md LICENSE CHANGELOG.md thumbnail.png "$dest/"
+cp -r typst.toml lib.typ src assets template docs README.md LICENSE THIRD-PARTY-NOTICES.md CHANGELOG.md thumbnail.png "$dest/"
 # PDFs compiled while trying out the template are not part of it
 find "$dest/template" -name '*.pdf' -delete
 echo "$dest"

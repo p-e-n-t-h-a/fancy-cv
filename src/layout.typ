@@ -40,9 +40,11 @@
   } else if key == "github" {
     ("github", linked("https://github.com/" + value, "github.com/" + value))
   } else if key == "linkedin" {
-    ("linkedin", linked("https://www.linkedin.com/in/" + value, "linkedin.com/in/" + value))
+    // plain link icon: LinkedIn's guidelines don't allow redrawn versions of its logo
+    ("link", linked("https://www.linkedin.com/in/" + value, "linkedin.com/in/" + value))
   } else if key == "orcid" {
-    ("orcid", linked("https://orcid.org/" + value, "orcid.org/" + value))
+    // compact format of the ORCID iD display guidelines: icon, bare iD, linked
+    ("orcid", linked("https://orcid.org/" + value, value))
   } else {
     panic(
       "fancy-cv: unknown contact field \"" + key + "\". Known fields: email, phone, address, "
