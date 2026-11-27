@@ -1,7 +1,7 @@
 // Everything about you that the CV and the cover letter share.
 // Both documents use it with `..me`.
 
-#import "@local/fancy-cv:0.0.0": themes, make-theme, catppuccin
+#import "@local/fancy-cv:0.1.0": themes, make-theme, catppuccin
 
 #let me = (
   name: "Alex Doe",

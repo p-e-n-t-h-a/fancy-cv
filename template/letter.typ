@@ -1,4 +1,4 @@
-#import "@local/fancy-cv:0.0.0": *
+#import "@local/fancy-cv:0.1.0": *
 #import "me.typ": me
 
 #show: letter.with(
