@@ -1,6 +1,6 @@
 [package]
 name = "fancy-cv"
-version = "0.2.0"
+version = "0.0.0"
 entrypoint = "lib.typ"
 authors = ["Til Hillebrecht <@p-e-n-t-h-a>"]
 license = "MIT AND MIT-0 AND ISC"

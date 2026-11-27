@@ -1,4 +1,4 @@
-#import "@local/fancy-cv:0.2.0": *
+#import "@local/fancy-cv:0.0.0": *
 #import "me.typ": me
 
 #show: cv.with(..me)
