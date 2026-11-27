@@ -28,15 +28,16 @@ dev_version=0.0.0
 # Latest release tag as a version (e.g. 0.1.0), empty without tags
 latest_release() { git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname 2>/dev/null | head -n1 | sed 's/^v//'; }
 
-# The versions the README mentions (imports, install paths, clone command)
+# The versions the README mentions (imports, install paths, clone command,
+# install commands)
 readme_versions() {
-  grep -oE "($name[:/-]|--branch v)[0-9]+\.[0-9]+\.[0-9]+" README.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+$' | sort -u
+  grep -oE "($name[:/-]|--branch v|install(\.sh)? v)[0-9]+\.[0-9]+\.[0-9]+" README.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+$' | sort -u
 }
 
 # set_version <old> <new> <files…>: replaces the version in typst.toml, imports,
-# install paths, archive names and the clone command
+# install paths, archive names, the clone command and install commands
 set_version() {
   local old=${1//./\\.} new=$2
   shift 2
-  perl -pi -e "s/^version = \"$old\"/version = \"$new\"/; s/($name[:\\/-])$old\\b/\${1}$new/g; s/(--branch v)$old\\b/\${1}$new/g" "$@"
+  perl -pi -e "s/^version = \"$old\"/version = \"$new\"/; s/($name[:\\/-])$old\\b/\${1}$new/g; s/(--branch v|install(?:\\.sh)? v)$old\\b/\${1}$new/g" "$@"
 }
