@@ -1,0 +1,56 @@
+# Publishes a tagged version as a GitHub release with the package archive.
+# Unpack the archive into <data-dir>/typst/packages/local/fancy-cv/<version>/.
+# Tags come from scripts/release.sh (see "Releasing" in CONTRIBUTING.md).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read package name and version
+        id: package
+        run: |
+          echo "name=$(sed -n 's/^name *= *"\(.*\)"/\1/p' typst.toml)" >> "$GITHUB_OUTPUT"
+          echo "version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' typst.toml)" >> "$GITHUB_OUTPUT"
+
+      - name: Check that the tag matches typst.toml
+        run: |
+          if [ "${GITHUB_REF_NAME#v}" != "${{ steps.package.outputs.version }}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version ${{ steps.package.outputs.version }} in typst.toml"
+            exit 1
+          fi
+
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Test
+        run: scripts/test.sh
+
+      - name: Build the package archive
+        env:
+          NAME: ${{ steps.package.outputs.name }}
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          tmp=$(mktemp -d)
+          dest=$(scripts/package.sh "$tmp")
+          tar -czf "$NAME-$VERSION.tar.gz" -C "$dest" .
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.package.outputs.name }}
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$NAME-$VERSION.tar.gz" \
+            --title "$NAME $VERSION" \
+            --notes "Installation: see README.md. Changes: see CHANGELOG.md."

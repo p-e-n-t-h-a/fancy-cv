@@ -1,0 +1,5 @@
+# Compiled documents
+*.pdf
+
+# Local fonts for tests and images (see CONTRIBUTING.md)
+/fonts/
