@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - unreleased
+
 ### Added
 
 - `THIRD-PARTY-NOTICES.md` with the full licence texts of Lucide (ISC), Feather (MIT)
@@ -39,5 +41,6 @@ All notable changes to this project are documented here. The format follows
 - Installation as a local package (`@local/fancy-cv`), with release archives on GitHub;
   scripts to install several releases side by side and to link the development version `0.0.0`
 
-[Unreleased]: https://github.com/p-e-n-t-h-a/fancy-cv/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/p-e-n-t-h-a/fancy-cv/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/p-e-n-t-h-a/fancy-cv/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/p-e-n-t-h-a/fancy-cv/releases/tag/v0.1.0
