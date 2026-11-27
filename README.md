@@ -28,7 +28,7 @@ app. On the first compile, Typst downloads the one dependency,
 list), from Typst Universe and caches it.
 
 Put the package into Typst's local package folder,
-`<data-dir>/typst/packages/local/fancy-cv/0.1.0`, where `<data-dir>` is
+`<data-dir>/typst/packages/local/fancy-cv/0.2.0`, where `<data-dir>` is
 
 | System  | `<data-dir>`                       |
 | ------- | ---------------------------------- |
@@ -40,13 +40,13 @@ Pick one of these ways:
 
 - **Clone a release** (Linux shown):
   ```sh
-  git clone --depth 1 --branch v0.1.0 https://github.com/p-e-n-t-h-a/fancy-cv \
-    ~/.local/share/typst/packages/local/fancy-cv/0.1.0
+  git clone --depth 1 --branch v0.2.0 https://github.com/p-e-n-t-h-a/fancy-cv \
+    ~/.local/share/typst/packages/local/fancy-cv/0.2.0
   ```
-- **Download** `fancy-cv-0.1.0.tar.gz` from the
+- **Download** `fancy-cv-0.2.0.tar.gz` from the
   [releases](https://github.com/p-e-n-t-h-a/fancy-cv/releases) and unpack it into that folder.
-- **From a clone** of this repository: `scripts/install.sh v0.1.0` (or
-  `just install v0.1.0` with [just](https://just.systems)).
+- **From a clone** of this repository: `scripts/install.sh v0.2.0` (or
+  `just install v0.2.0` with [just](https://just.systems)).
 
 ## Versions and upgrading
 
@@ -87,7 +87,7 @@ releases are made is described under [Versioning](CONTRIBUTING.md#versioning).
 ## Getting started
 
 ```sh
-typst init @local/fancy-cv:0.1.0 my-cv
+typst init @local/fancy-cv:0.2.0 my-cv
 cd my-cv
 typst watch cv.typ
 ```
@@ -110,7 +110,7 @@ installed, e.g. `font: "Inter"` (or a list of fallbacks), to `cv` and `letter`.
 ## Usage
 
 ```typ
-#import "@local/fancy-cv:0.1.0": *
+#import "@local/fancy-cv:0.2.0": *
 
 #show: cv.with(
   name: "Alex Doe",
