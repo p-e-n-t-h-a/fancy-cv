@@ -10,8 +10,12 @@
 // A single entry may be given without wrapping it in a list
 #let _entries(args) = args.pos().map(x => if type(x) == array { x } else { (x,) }).flatten()
 
+// Width of the icon badge of a section; the timeline rail runs through its
+// centre so the dots line up under the icon
+#let _badge-size = 20pt
+
 // Rounded icon in a tinted square
-#let _badge(t, name, c, size: 20pt) = box(
+#let _badge(t, name, c, size: _badge-size) = box(
   width: size,
   height: size,
   radius: 5pt,
@@ -131,15 +135,17 @@
 #let _timeline(t, c, entries, title-size: 11pt, size: 10pt, gap: 12pt) = {
   let n = entries.len()
   if n == 0 { return }
-  let dot = box(width: 11pt, height: 11pt, radius: 99pt, fill: t.paper, stroke: 2.4pt + c)
+  let r = 5.5pt // dot radius
+  let dot = box(width: 2 * r, height: 2 * r, radius: 99pt, fill: t.paper, stroke: 2.4pt + c)
   grid(
-    columns: (5.5pt, 15.5pt, 1fr),
+    // rail under the centre of the section badge, 10pt from the dot to the text
+    columns: (_badge-size / 2, r + 10pt, 1fr),
     // rail through the dot centres, from the first to the last entry
     grid.vline(x: 1, start: 0, end: n, stroke: (paint: tint(t, c, amount: 40%), thickness: 1.5pt)),
     ..entries
       .enumerate()
       .map(((i, e)) => (
-        place(dy: 1.5pt, dot),
+        place(dx: _badge-size / 2 - r, dy: 1.5pt, dot),
         [],
         // keep each entry on one page
         grid.cell(breakable: false, inset: (bottom: if i < n - 1 { gap } else { 0pt }), {
